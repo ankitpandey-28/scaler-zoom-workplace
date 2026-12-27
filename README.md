@@ -1,14 +1,26 @@
-# Zoom Workplace — Scaler Fullstack Assignment
+<div align="center">
 
-An original Zoom-style video conferencing application built with **Next.js, TypeScript, FastAPI, SQLite, and WebRTC**. It includes a public marketing homepage, account signup/sign-in, a meeting dashboard, instant and scheduled meetings, guest invitations, live video/audio, chat, screen sharing, and host controls.
+# 🎥 Zoom Workplace
 
-**Author:** Ankit Pandey
+**A Zoom-style video meeting app with real WebRTC audio, video and screen sharing.**<br>
+Built by [Ankit Pandey](https://github.com/ankitpandey-28) for the Scaler full-stack assignment.
 
-**Repository:** [ankitpandey-28/scaler-zoom-workplace](https://github.com/ankitpandey-28/scaler-zoom-workplace)
+[![Live demo](https://img.shields.io/badge/Live_demo-0B5CFF?style=for-the-badge&logo=render&logoColor=white)](https://scaler-zoom-workplace.onrender.com)
 
-**Deployment:** deferred at the user's request. No deployment is performed by the setup commands below.
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![WebRTC](https://img.shields.io/badge/WebRTC-333333?logo=webrtc&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
-![Zoom-style public landing page](docs/images/landing-desktop.png)
+[Quick start](#quick-start) · [Features](#implemented-features) · [Try a meeting](#try-a-complete-meeting) · [Tests](#validation) · [Documentation](#documentation)
+
+<img src="docs/images/landing-desktop.png" alt="Zoom-style public landing page" width="90%">
+
+</div>
+
+Create an account, start or schedule a meeting, and invite guests with a link. Meetings have live video and audio, chat,
+screen sharing and host controls. This educational project is not affiliated with Zoom.
 
 ## Quick start
 

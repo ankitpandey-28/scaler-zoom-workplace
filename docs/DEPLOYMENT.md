@@ -1,6 +1,6 @@
 # Configuration, local operation, and future deployment
 
-Deployment is deferred at the user's request. This document describes the supplied configuration and the work to perform when deployment is authorized. No live hosting resource, public tunnel, or deployment workflow is enabled by this documentation change.
+The public demo runs on Render at <https://scaler-zoom-workplace.onrender.com>, using `render.yaml`. The Render service keeps its original name so that the address stays the same. This document describes the configuration and how to host your own copy.
 
 ## Environment variables
 
@@ -79,25 +79,25 @@ docker compose up --build
 Alternatively, build and run the Dockerfile directly:
 
 ```sh
-docker build -t scaler-zoom-workplace .
-docker run --rm --name scaler-zoom-workplace -p 127.0.0.1:3000:3000 --mount source=scaler-zoom-data,target=/app/storage scaler-zoom-workplace
+docker build -t meshmeet .
+docker run --rm --name meshmeet -p 127.0.0.1:3000:3000 --mount source=scaler-zoom-data,target=/app/storage meshmeet
 ```
 
-Open `http://localhost:3000`. This is a local container, with its own persistent SQLite volume. To use a different host port, change the first `3000` in the port mapping (for example, `127.0.0.1:3002:3000`). See logs with `docker logs scaler-zoom-workplace`; inspect health with `docker inspect --format '{{.State.Health.Status}}' scaler-zoom-workplace`. For Compose, use `docker compose logs` and `docker compose ps`.
+Open `http://localhost:3000`. This is a local container, with its own persistent SQLite volume. To use a different host port, change the first `3000` in the port mapping (for example, `127.0.0.1:3002:3000`). See logs with `docker logs meshmeet`; inspect health with `docker inspect --format '{{.State.Health.Status}}' meshmeet`. For Compose, use `docker compose logs` and `docker compose ps`.
 
 The Docker image was built successfully on Docker Desktop's Linux engine. All 12 API tests passed inside the image, and all 7 browser tests passed against a locally running container on port 3002. The non-root runtime and container health check passed. Recreating the container with the same named volume preserved accounts, meetings, attendance, and chat. Keep one FastAPI worker/one app instance: room signaling is held in memory.
 
-## When deployment is authorized
+## Host your own copy
 
-The repository includes `render.yaml` as a future Docker service example. Review the chosen hosting account, its current plan/storage options, and configuration at that time. The supplied example specifies a free service and does not attach a persistent disk; it must not be treated as durable SQLite storage.
+The repository includes `render.yaml` as a Docker service example. Review the chosen hosting account, its current plan/storage options, and configuration at that time. The supplied example specifies a free service and does not attach a persistent disk; it must not be treated as durable SQLite storage.
 
 1. Build and run the Docker image locally.
-2. Use an authorized hosting account with a Docker service supporting persistent storage and WebSocket upgrades.
+2. Use a hosting account with a Docker service supporting persistent storage and WebSocket upgrades.
 3. Mount persistent storage at `/app/storage` and set `DATABASE_PATH=/app/storage/zoom.db`.
 4. Use the service's public `PORT`, HTTPS origin in `FRONTEND_ORIGINS`, and `/api/health` for its health check.
 5. Configure TURN if needed and keep its credentials in the hosting environment.
 6. Verify signup, account isolation, invitation links, scheduling persistence, and two browsers on independent networks.
-7. Record the deployed HTTPS URL in the README/submission once it exists.
+7. Record the deployed HTTPS URL in the README.
 
 A static-only frontend deployment does not run the Python backend or its long-lived room sockets. Keep SQLite's database/sidecar files, virtualenvs, secrets, local artifacts, and dependencies out of Git. For backups, use a consistent SQLite backup rather than copying only the main file while WAL writes are active.
 

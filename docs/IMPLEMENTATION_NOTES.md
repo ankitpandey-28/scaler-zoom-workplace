@@ -1,6 +1,6 @@
-# Implementation notes for evaluation
+# Implementation notes
 
-The supplied brief permits AI development assistance, requires a Zoom-like UI, prohibits plagiarism from existing repositories, and expects the submitter to explain the implementation. This app was developed with AI assistance. The notes below identify the application-specific decisions to understand alongside the source code.
+This app was developed with AI assistance. The notes below explain the application-specific decisions alongside the source code.
 
 ## Meeting creation and scheduling
 
@@ -28,12 +28,12 @@ New joiners initiate connections. Offer collisions use deterministic polite/impo
 
 This is a small-group mesh using one FastAPI worker. Room state is in memory; account/session/meeting/attendance/chat records persist in SQLite. Cross-network reliability can require TURN, and larger meetings would need a different media architecture.
 
-## UI and the default-user note
+## UI and accounts
 
-The brief asks for Zoom's visual design. Application components and styles implement the public homepage, authentication screens, dashboard, reusable dialogs, and meeting room. Product artwork, icons, and fonts are identified in [asset attribution](REFERENCES.md); they are separate from the application logic.
+The visual design follows Zoom. Application components and styles implement the public homepage, authentication screens, dashboard, reusable dialogs, and meeting room. Product artwork, icons, and fonts are identified in [asset attribution](REFERENCES.md); they are separate from the application logic.
 
-The initial brief allows a default signed-in user. The user's subsequent request added login/signup, so creating/scheduling meetings requires sign-in, the demo shortcut exposes seeded data, and guests still join invitations without an account.
+Creating and scheduling meetings requires sign-in, the demo shortcut exposes seeded data, and guests still join invitations without an account.
 
-## Validation to demonstrate
+## Validation
 
-Run the documented API and browser suites, then explain a complete create/join/schedule flow. The tests cover account isolation, schedule persistence, ticket/session checks, host controls, actual two-browser WebRTC video, chat, screen sharing, and cleanup after logout. Docker validation also checked a non-root healthy runtime and persistence across container recreation. See [validation](VALIDATION.md) for tested boundaries and [the assignment checklist](ASSIGNMENT_CHECKLIST.md) for remaining work.
+The tests cover account isolation, schedule persistence, ticket/session checks, host controls, actual two-browser WebRTC video, chat, screen sharing, and cleanup after logout. Docker validation also checked a non-root healthy runtime and persistence across container recreation. See [validation](VALIDATION.md) for tested boundaries and [features](FEATURES.md) for remaining work.

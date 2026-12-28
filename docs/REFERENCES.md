@@ -1,6 +1,6 @@
 # Product references and asset attribution
 
-The Scaler brief requires studying Zoom's design, an original Next.js/Python/SQLite implementation, and an independently designed database schema. It permits AI development assistance and requires the submitter to understand and explain the code. Application code and schema were implemented for this assignment with AI assistance.
+The design was studied from Zoom's public pages. The application code and database schema were written for this project with AI assistance.
 
 The meeting workflow, account/session logic, database access, room authorization, and WebRTC signaling live in this repository. See [implementation notes](IMPLEMENTATION_NOTES.md) and [architecture](ARCHITECTURE.md) for the decisions behind them.
 

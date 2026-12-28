@@ -36,7 +36,7 @@ export default function Welcome() {
         <span>
           English <ChevronDown size={12} />
         </span>
-        <small>Independent assignment demo</small>
+        <small>Independent demo</small>
       </footer>
       {join && <JoinDialog onClose={close} />}
     </main>

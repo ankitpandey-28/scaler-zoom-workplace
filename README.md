@@ -1,9 +1,9 @@
 <div align="center">
 
-# 🎥 Zoom Workplace
+# 🎥 MeshMeet
 
 **A Zoom-style video meeting app with real WebRTC audio, video and screen sharing.**<br>
-Built by [Ankit Pandey](https://github.com/ankitpandey-28) for the Scaler full-stack assignment.
+Built by [Ankit Pandey](https://github.com/ankitpandey-28).
 
 [![Live demo](https://img.shields.io/badge/Live_demo-0B5CFF?style=for-the-badge&logo=render&logoColor=white)](https://scaler-zoom-workplace.onrender.com)
 
@@ -27,8 +27,8 @@ screen sharing and host controls. This educational project is not affiliated wit
 Prerequisites: **Node.js 22+**, **Python 3.11+**, npm, and a current browser. Run commands from the repository root.
 
 ```sh
-git clone https://github.com/ankitpandey-28/scaler-zoom-workplace.git
-cd scaler-zoom-workplace
+git clone https://github.com/ankitpandey-28/meshmeet.git
+cd meshmeet
 npm ci
 python -m venv .venv
 ```
@@ -56,6 +56,22 @@ Select **Sign In → Use demo account → Sign In** to explore the seeded worksp
 | `ankit.sharma@example.com` | `ZoomDemo123!` |
 
 New accounts start with their own empty workspace. The default database has three scheduled meetings and two previous meetings for the demo account. Their times are relative to its first initialization.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A["Browser A"] -->|"REST and WebSocket"| N["Node server<br/>Next.js pages and API proxy"]
+    B["Browser B"] -->|"REST and WebSocket"| N
+    N --> F["FastAPI<br/>one worker"]
+    F --> D[("SQLite<br/>accounts, meetings, chat")]
+    F --> R["Live rooms<br/>in memory"]
+    A <-->|"WebRTC audio, video, screen"| B
+```
+
+The server sets up calls and checks who may join or control a room. Audio and video go directly between browsers, or through
+a TURN relay if one is configured. Every participant connects to every other one, so it suits small groups.
+See [architecture and database](docs/ARCHITECTURE.md) for the schema and the meeting lifecycle.
 
 ## Application routes
 
@@ -97,7 +113,7 @@ Incognito or another browser provides a separate session. Two ordinary tabs in t
 
 ## Configuration and local production mode
 
-The defaults work without an `.env` file. To customize them, copy `.env.example` to `.env`; the launcher loads it automatically. See [configuration and future deployment](docs/DEPLOYMENT.md) for all variables.
+The defaults work without an `.env` file. To customize them, copy `.env.example` to `.env`; the launcher loads it automatically. See [configuration and deployment](docs/DEPLOYMENT.md) for all variables.
 
 ```sh
 npm run build
@@ -112,7 +128,7 @@ For a local Docker installation with persistent SQLite storage:
 docker compose up --build
 ```
 
-The [Dockerfile](Dockerfile) packages both servers with a non-root runtime and a SQLite-backed health check. The image build, all 12 API tests inside the image, and all 7 browser tests against the running container passed. SQLite data also survived recreating the container with the same named volume. Stop other applications using port 3000 before starting Compose; see [Docker instructions](docs/DEPLOYMENT.md#docker-preparation) for direct build/run commands and alternate ports.
+The [Dockerfile](Dockerfile) packages both servers with a non-root runtime and a SQLite-backed health check. Before the upgrade to Next.js 16.5.3, the image build, all 12 API tests inside the image, and all 7 browser tests against the running container passed. SQLite data also survived recreating the container with the same named volume. Stop other applications using port 3000 before starting Compose; see [Docker instructions](docs/DEPLOYMENT.md#docker-preparation) for direct build/run commands and alternate ports.
 
 ## Validation
 
@@ -127,7 +143,7 @@ npm run test:e2e
 
 On Windows, use `.\.venv\Scripts\python.exe` for the Python test command. Alternatively, activate `.venv` and run `npm run test:api`.
 
-The production build, TypeScript check, **12 isolated API/WebSocket tests**, and **7 browser tests** passed. Browser tests cover accounts, persistence, responsive layouts, actual two-browser WebRTC video frames, chat, screen sharing, host controls, and logout across tabs. Fake camera/microphone devices are used. The suite creates accounts and meetings in the running server's database; point `DATABASE_PATH` at a separate test database when you want to preserve demo data.
+The production build, TypeScript check, **12 isolated API/WebSocket tests**, and **7 browser tests** passed. Browser tests cover accounts, persistence, responsive layouts, actual two-browser WebRTC video frames, chat, screen sharing, host controls, and logout across tabs. Fake camera/microphone devices are used; run them in Playwright's Chromium, because Edge's fake camera can stop by itself. The suite creates accounts and meetings in the running server's database; point `DATABASE_PATH` at a separate test database when you want to preserve demo data.
 
 See the [validation record](docs/VALIDATION.md) for evidence and test boundaries. Regenerate screenshots with `node scripts/capture.mjs` while the app is running; `TEST_BASE_URL` and `PLAYWRIGHT_CHROMIUM_EXECUTABLE` can select another local server or installed Chromium.
 
@@ -135,12 +151,12 @@ See the [validation record](docs/VALIDATION.md) for evidence and test boundaries
 
 | Document | Contents |
 | --- | --- |
-| [Assignment checklist](docs/ASSIGNMENT_CHECKLIST.md) | Each PDF requirement, implementation evidence, completed work, and remaining submission items |
+| [Features](docs/FEATURES.md) | What is implemented, with evidence, and what remains |
 | [Architecture and database](docs/ARCHITECTURE.md) | Component responsibilities, schema relationships, meeting lifecycle, WebRTC, and authentication decisions |
 | [API reference](docs/API.md) | REST endpoints, request/response examples, session rules, WebSocket messages, and errors |
-| [Configuration and future deployment](docs/DEPLOYMENT.md) | Environment variables, local troubleshooting, Docker/hosting preparation, and deferred deployment |
+| [Configuration and deployment](docs/DEPLOYMENT.md) | Environment variables, local troubleshooting, Docker and hosting |
 | [Validation](docs/VALIDATION.md) | Build/API/browser checks, visual checks, and untested scenarios |
-| [Implementation notes](docs/IMPLEMENTATION_NOTES.md) | Application decisions to understand and explain during evaluation |
+| [Implementation notes](docs/IMPLEMENTATION_NOTES.md) | Application decisions and the reasons for them |
 | [Product references and asset attribution](docs/REFERENCES.md) | Zoom design references, included artwork, icon/font attribution, and technical documentation |
 | [Screenshots](docs/SCREENSHOTS.md) | Landing, dashboard, sign-in, signup, and mobile previews |
 
@@ -154,16 +170,16 @@ backend/               FastAPI routes, security, SQLite schema/seed, room manage
 backend/tests/         Isolated API, authentication, persistence, WebSocket tests
 tests/                 Playwright account, landing, and meeting-flow tests
 scripts/               Cross-platform launcher, HTTP/WebSocket proxy, captures
-docs/                  Assignment checklist, architecture, API, validation, images
+docs/                  Features, architecture, API, validation, images
 public/                Brand references, meeting artwork, fonts and font licenses
 ```
 
 ## Assumptions and limitations
 
-The PDF originally permits a default signed-in user; explicit user follow-up requested login/signup, so hosting and scheduling now require an account. The demo shortcut keeps the seeded workspace easy to evaluate, and invitation guests need no account.
+Hosting and scheduling require an account. The demo shortcut opens a workspace with sample meetings, and invitation guests need no account. The public demo runs on a free plan that resets its data on restarts.
 
 This is a small-group WebRTC mesh using **one FastAPI worker**. SQLite stores account/session/meeting/attendance/chat data; active signaling rooms stay in memory. A restart closes stale attendance and active meetings. Restrictive networks need a configured TURN relay. Camera and screen capture require localhost or HTTPS.
 
-The application does not implement commercial Zoom OAuth/SSO, email/age verification, password recovery, recording, or a media-server-enforced mute. Exact pixel parity with every current Zoom screen has not been established. These boundaries and remaining checks are recorded in the assignment checklist.
+The application does not implement commercial Zoom OAuth/SSO, email/age verification, password recovery, recording, or a media-server-enforced mute. Exact pixel parity with every current Zoom screen has not been established. These boundaries and remaining checks are recorded in [Features](docs/FEATURES.md).
 
-The meeting workflows, account/session authorization, WebRTC signaling, and SQLite schema were implemented for this assignment. The brief permits AI assistance; [implementation notes](docs/IMPLEMENTATION_NOTES.md) explain the application decisions for evaluation. Zoom's wordmark and included artwork are attributed in [REFERENCES.md](docs/REFERENCES.md); fonts retain their license files. This educational project is not affiliated with Zoom.
+This app was developed with AI assistance; the [implementation notes](docs/IMPLEMENTATION_NOTES.md) explain the application decisions. The app's screens still use the name "Zoom Workplace". Zoom's wordmark and included artwork are attributed in [REFERENCES.md](docs/REFERENCES.md); fonts retain their license files. This educational project is not affiliated with Zoom.

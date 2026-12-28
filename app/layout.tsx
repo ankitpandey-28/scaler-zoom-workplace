@@ -6,7 +6,7 @@ import AuthProvider from "@/components/AuthProvider";
 export const metadata: Metadata = {
   title: "Zoom Workplace | Meetings",
   description:
-    "Start, join, and schedule video meetings. An original fullstack assignment implementation.",
+    "Start, join, and schedule video meetings in the browser.",
 };
 export default function RootLayout({
   children,

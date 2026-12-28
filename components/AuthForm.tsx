@@ -239,7 +239,7 @@ export default function AuthForm({ mode }: { mode: "signin" | "signup" }) {
                     : "Next"}
             </button>
             <p className="auth-demo-notice">
-              Independent assignment demo. Create an account here; Zoom
+              Independent demo. Create an account here; Zoom
               credentials will not work.
             </p>
             {!signup && (

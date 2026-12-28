@@ -701,8 +701,8 @@ export default function Landing() {
         </div>
         <div className="landing-footer-bottom">
           <p>
-            © {new Date().getFullYear()} Zoom Workplace · Independent assignment
-            project.
+            © {new Date().getFullYear()} Zoom Workplace · Independent project,
+            not affiliated with Zoom.
           </p>
           <span>
             <Globe2 size={15} />
